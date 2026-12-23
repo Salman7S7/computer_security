@@ -1,0 +1,18 @@
+3. Live Mininet lab, real-time detector, and dashboard (Linux / WSL only)
+# On Linux/WSL, use 
+.venv/bin/pip install -r requirements-dev.txt
+
+The live packet capture, OVS drop-flow mitigation, and raw-socket sniffer require Linux with mininet, openvswitch-switch, hping3, and iperf3 (sudo apt install mininet openvswitch-switch hping3 iperf3):
+
+#Automated capture + live mitigation:
+bash
+sudo python3 -m ddos.lab.capture --session m1 --seed 11 --repeats 1 --detector
+.venv/bin/python -m ddos.realtime.evaluate_mitigation m1
+Interactive 3-terminal demo + web dashboard (http://127.0.0.1:8050):
+bash
+# Terminal 1: start Mininet topology
+sudo python3 -m ddos.lab.topology
+# Terminal 2: start live detector + OVS blocker
+sudo .venv/bin/python -m ddos.realtime.detector --iface s1-eth1 --victim 10.0.0.100 --block-seconds 30 --log /tmp/demo.jsonl --scores /tmp/demo_scores.csv
+# Terminal 3: start web dashboard
+.venv/bin/python -m ddos.realtime.dashboard --log /tmp/demo.jsonl --scores /tmp/demo_scores.csv

@@ -1,0 +1,10 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+pandas
+numpy
+scikit-learn
+imbalanced-learn
+scapy
+joblib
+matplotlib
+dpkt
+torch

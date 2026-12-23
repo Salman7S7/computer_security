@@ -1,0 +1,3 @@
+cd Adaptive-ML-Based-Real-Time-Detection-of-DDoS-Attacks-main
+python -m venv .venv
+.\.venv\Scripts\pip install -r requirements-dev.txt

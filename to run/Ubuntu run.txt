@@ -1,0 +1,20 @@
+Yes, Ubuntu is substantially easier and better suited for this project.
+
+**Recommended setup**
+- Run the project, Mininet, Open vSwitch, Scapy, tcpdump, and packet captures inside Ubuntu.
+- Hyper-V Enhanced Session is unnecessary; use a normal Ubuntu VM.
+- Assign at least **4 CPU cores, 8 GB RAM**, and 40 GB disk. Captures may require substantially more disk.
+- For complete VM access to virtual switches, enable **nested virtualization** on the Windows host first.
+
+Ubuntu avoids Windows’ Scapy packet-driver issues and matches the project’s README. It also supports the required commands natively:
+
+```bash
+sudo apt update
+sudo apt install -y mininet openvswitch-switch hping3 iperf3 tcpdump
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+```
+
+One limitation: Mininet may run correctly inside Hyper-V Ubuntu, but its virtual hosts and switches are nested inside the VM. You usually do not need Windows Npcap.
+
+The project can run dashboard-only from Windows, but Mininet capture and detector testing are more reliable inside Ubuntu.

@@ -1,0 +1,15 @@
+# Run the test suite
+.\.venv\Scripts\python -m pytest
+
+# Train v2 lab baselines (RF, KNN, SVM) -> outputs to models/lab and reports/lab
+.\.venv\Scripts\python -m ddos.training.train_baselines
+
+# Cross-dataset evaluation (windows view and flows view with SDN)
+.\.venv\Scripts\python -m ddos.training.cross_dataset
+.\.venv\Scripts\python -m ddos.training.cross_dataset --view flows
+
+# Train the live detector model -> models/detector.joblib
+.\.venv\Scripts\python -m ddos.training.train_detector
+
+# Adaptive stream replay (static vs. adaptive on CIC-IDS2017 & CIC-DDoS2019)
+.\.venv\Scripts\python -m ddos.adaptive.stream
